@@ -1,35 +1,52 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from "react";
+import BlogList from "./components/BlogList";
+import BlogDetail from "./components/BlogDetail";
+import ErrorBoundary from "./components/ErrorBoundary";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [selectedId, setSelectedId] = useState<number | null>(null);
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <ErrorBoundary>
+      <div className="min-h-screen flex flex-col bg-slate-50">
+
+        <Navbar />
+
+        <main className="flex-1 p-4 md:p-6">
+          <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-[35%_65%] gap-6">
+
+            {/* LEFT PANEL – SCROLLABLE */}
+            <section className="bg-white rounded-xl shadow-sm border h-[calc(100vh-90px)] flex flex-col">
+              <div className="p-4 border-b">
+                <h1 className="text-xl font-semibold text-gray-800">
+                  Latest Blogs
+                </h1>
+              </div>
+
+              <div className="flex-1 overflow-y-auto p-3">
+                <BlogList onSelect={setSelectedId} />
+              </div>
+            </section>
+
+            {/* RIGHT PANEL – STICKY CONTENT */}
+            <section className="bg-white rounded-xl shadow-sm border h-[calc(100vh-90px)]">
+              <div className="h-full overflow-hidden">
+                <div className="h-full p-5">
+                  <BlogDetail id={selectedId} />
+                </div>
+              </div>
+            </section>
+
+          </div>
+        </main>
+
+        <Footer />
+
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    </ErrorBoundary>
+  );
 }
 
-export default App
+export default App;
